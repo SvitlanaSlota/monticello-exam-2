@@ -1,0 +1,882 @@
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --first-font: "Montserrat", sans-serif;
+  --second-font: "Open Sans", sans-serif;
+  --third-font: "Source Sans Pro", sans-serif;
+  --primary-color: #2C4058;
+  --secondary-color: #000000;
+  --third-color: #FFFFFF;
+  --fourth-color: #55B7FF;
+  --fifth-color: #7E5AFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--first-font);
+  color: var(--primary-color);
+}
+
+.hero {
+  margin: 0 auto;
+}
+
+.container {
+  margin: auto;
+  width: 100%;
+  padding: 0 15px;
+}
+
+p {
+  font-family: var(--second-font);
+}
+
+li {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+h2 {
+  font-weight: 700;
+  font-size: 44px;
+  text-align: center;
+  color: #2c4058;
+  margin-top: 30px;
+  text-transform: uppercase;
+}
+
+h3 {
+  font-weight: 700;
+  font-size: 24px;
+  color: #2c4058;
+  text-align: center;
+}
+
+body {
+  background-color: var(--third-color);
+}
+
+.hero {
+  height: 100vh;
+  max-height: 800px;
+  width: 100%;
+  position: relative;
+  background: linear-gradient(207deg, #7e5aff 0%, #55b7ff 100%);
+  overflow: hidden;
+}
+
+body .hero .bg-hero {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  opacity: 0.06;
+}
+
+body .hero header {
+  padding-top: 53px;
+  position: relative;
+  z-index: 2;
+}
+
+.navbar {
+  max-width: 1170px;
+  margin: 0 auto;
+}
+
+body .hero header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body .hero header nav ul {
+  display: flex;
+  gap: 40px;
+}
+
+body .hero header nav ul li {
+  padding: 2px;
+  transition: 0.5s;
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
+  align-items: center;
+  cursor: pointer;
+}
+
+body .hero header nav ul li a {
+  font-family: var(--third-font);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--third-color);
+}
+
+body .hero header nav ul .dot {
+  width: 9px;
+  height: 9px;
+  background-color: transparent;
+  border: 1px solid var(--third-color);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body .hero header nav ul .dot.active {
+  background-color: var(--third-color);
+  transform: scale(1.1);
+}
+
+body .hero header nav ul .dot:hover {
+  background-color: var(--third-color);
+}
+
+body .hero header nav div {
+  display: flex;
+  gap: 20px;
+}
+
+body .hero header nav div button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  border: 1px solid var(--third-color);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+body .hero header nav div button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+body .hero .content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 100%;
+  max-width: 950px;
+  text-align: center;
+}
+
+body .hero .content ul {
+  display: flex;
+  width: 100%;
+  height: auto;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+body .hero .content ul::-webkit-scrollbar {
+  display: none;
+}
+
+body .hero .content ul li {
+  min-width: 100%;
+  flex-shrink: 0;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+body .hero h5 {
+  font-weight: 700;
+  font-size: 80px;
+  color: var(--third-color);
+  text-align: center;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+body .hero p {
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--third-color);
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body .hero .dots {
+  position: absolute;
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 40px;
+  flex-direction: column;
+  z-index: 2;
+}
+
+body .hero .dots li {
+  width: 9px;
+  height: 9px;
+  background-color: transparent;
+  border: 1px solid var(--third-color);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+body .hero .dots li.active,
+body .hero .dots li:hover {
+  background-color: var(--third-color);
+}
+
+body .hero .scroll {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--third-color);
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 30px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.5s;
+}
+
+body .hero .scroll:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+body .hero .scroll svg {
+  width: 14px;
+}
+
+.btn-style1 {
+  background-color: var(--third-color);
+  color: #000;
+  padding: 16px 41px;
+  cursor: pointer;
+  border: 1px solid #000;
+  text-transform: uppercase;
+  width: 190px;
+  transition: all 0.3s ease;
+  font-weight: 700;
+}
+
+.btn-style1:hover {
+  background-color: #000;
+  color: #ffffff;
+}
+
+/* SECTION 1*/
+.line {
+  width: 100px;
+  height: 1px;
+  background-color: var(--primary-color);
+  border: none;
+  margin: 0 auto 15px auto;
+}
+
+.what-we-do-section {
+  padding-top: 100px;
+  font-family: sans-serif;
+}
+
+.section-title {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 147px;
+}
+
+/* Flexbox контейнер */
+.wwd-flex-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  max-width: 1170px;
+  margin: 0 auto;
+}
+
+/* Ліва частина - Картинка */
+.wwd-image-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.wwd-image-wrapper::before {
+  content: "";
+  position: absolute;
+  top: -57px;
+  /* Зсув вгору */
+  left: -215px;
+  /* Зсув вліво */
+  width: 80%;
+  /* Розмір блакитного фону */
+  height: 100%;
+  background-color: var(--fourth-color);
+  z-index: 1;
+  /* Має бути під картинкою */
+}
+
+.wwd1-img {
+  position: relative;
+  z-index: 2;
+  /* Поверх фону */
+  width: 100%;
+  display: block;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.wwd-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.wwd-header {
+  text-align: left;
+  width: 100%;
+  margin-bottom: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.wwd-header h3 {
+  display: block;
+  color: var(--primary-color);
+  font-size: 22px;
+  margin-bottom: 5px;
+  margin: 0 0 5px 0;
+  text-align: left;
+}
+
+.wwd-header h2 {
+  font-size: 44px;
+  margin-top: 0;
+  font-weight: 800;
+  margin: 0 0 20px 0;
+  text-align: left;
+  display: block;
+  line-height: 1.2;
+}
+
+.wwd-content p {
+  color: var(--primary-color);
+  line-height: 1.6;
+  margin: 19px 0 31px;
+}
+
+.btn-style1 {
+  background: transparent;
+  border: 1px solid var(--primary-color);
+  padding: 15px 40px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-left: 0;
+  margin-bottom: 60px;
+}
+
+.btn-style1:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.wwd-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--primary-color);
+  justify-content: flex-start;
+}
+
+.location-icon {
+  width: 16px;
+  height: auto;
+}
+
+.section-recognition {
+  padding: 177px 0 150px 0;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.commerce-flex-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+  max-width: 1170px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.commerce-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.commerce-center-header h3 {
+  color: var(--primary-color);
+  font-size: 22px;
+  margin: 0 0 5px 0;
+}
+
+.commerce-center-header h2 {
+  font-size: 44px;
+  font-weight: 800;
+  margin: 0 0 20px 0;
+}
+
+.commerce-content p {
+  color: var(--primary-color);
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 450px;
+  /* Щоб текст не розтягувався занадто сильно */
+}
+
+.commerce-image-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  /* Зсуває картинку до правого краю */
+}
+
+.commerce-image-wrapper::before {
+  content: "";
+  position: absolute;
+  top: -57px;
+  right: -215px;
+  /* Зсув фіолетового фону вправо і вгору */
+  width: 85%;
+  height: 100%;
+  background-color: var(--fifth-color);
+  z-index: 1;
+}
+
+.commerce-center-img {
+  position: relative;
+  z-index: 2;
+  /* Картинка поверх фіолетового фону */
+  width: 100%;
+  max-width: 500px;
+  display: block;
+}
+
+/* CAROUSEL  */
+.news {
+  /* Градієнт (зверху) та зображення (знизу) */
+  background-image: linear-gradient(213deg, rgba(36, 204, 250, 0.9) 0%, rgba(60, 127, 212, 0.9) 100%), url('images/bg-news.png');
+  width: 100%;
+  height: 978px;
+  /* Додаткові налаштування для фону */
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  padding-block: 150px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.section-title {
+  color: white;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.carousel-container {
+  position: relative;
+  max-width: 1170px;
+  margin: 0 auto;
+  z-index: 10;
+}
+
+/* Вікно, через яке ми бачимо картки */
+.carousel-track-container {
+  overflow: hidden;
+  /* Ховаємо інші 6 карток */
+  width: 100%;
+}
+
+/* Стрічка з усіма 9 картками */
+.carousel-track {
+  display: flex;
+  gap: 30px;
+  /* Відступ між картками */
+  transition: transform 0.5s ease-in-out;
+}
+
+.news-card {
+  /* Розрахунок: 3 картки в ряд з урахуванням 2-х проміжків по 30px */
+  min-width: calc((100% - 60px) / 3);
+  background: white;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s;
+}
+
+.news-card:hover {
+  transform: translateY(-10px);
+}
+
+.card-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.news-card h4 {
+  padding: 20px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.news-card p {
+  padding: 0 20px;
+  flex-grow: 1;
+  color: #666;
+}
+
+.news-card .profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 30px 20px;
+}
+
+.profile img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+/* Кнопки */
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  /* Легкий прозорий фон */
+  border: 2px solid white;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  visibility: visible;
+  /* Гарантуємо видимість */
+  opacity: 1;
+}
+
+.prev-button {
+  left: 90px;
+  /* Винос вліво за межі карток */
+}
+
+.next-button {
+  right: 90px;
+  /* Винос вправо за межі карток */
+}
+
+.carousel-button:hover {
+  background: white;
+  color: #3c7fd4;
+  /* Колір стає синім при наведенні */
+}
+
+.news hr {
+  background-color: var(--third-color);
+  width: 100px;
+  height: 1px;
+  border: none;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Пагінація */
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.indicator-dot {
+  width: 12px;
+  height: 12px;
+  border: 1px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.indicator-dot.active {
+  background: white;
+}
+
+.news-card h4 {
+  font-weight: 700;
+  font-size: 22px;
+  padding: 30px 20px 15px;
+  line-height: 1.2;
+}
+
+.news-card p {
+  padding: 0 20px;
+  font-size: 16px;
+  flex-grow: 1;
+}
+
+.profile div h5 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.profile div span {
+  font-size: 14px;
+  color: #55B7FF;
+}
+
+.gallery {
+  padding-block: 150px 100px;
+  text-align: center;
+}
+
+.gallery h2 {
+  margin-bottom: 90px;
+}
+
+.gallery>div {
+  display: grid;
+  grid-template-columns: 580px 1fr;
+  gap: 10px;
+  max-width: 1170px;
+  margin: auto;
+  margin-bottom: 60px;
+}
+
+.gallery>div>img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gallery ul img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery button {
+  background: transparent;
+  border: 1px solid var(--primary-color);
+  padding: 15px 40px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.gallery button:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.contact {
+  position: relative;
+}
+
+.contact .map {
+  width: 100%;
+  height: 700px;
+}
+
+.contact .map iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.contact .modal {
+  position: absolute;
+  bottom: -200px;
+  /* Перекриває футер */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 770px;
+  background-color: white;
+  padding: 60px 60px 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  z-index: 5;
+  text-align: center;
+}
+
+.contact .modal h2 {
+  margin-bottom: 40px;
+}
+
+.contact .form {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.contact .form ul li {
+  margin-bottom: 30px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.contact .form ul li svg {
+  width: 20px;
+  flex-shrink: 0;
+}
+
+.contact .modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 350px;
+}
+
+.contact .modal form input {
+  border: none;
+  border-bottom: 1px solid #ccc;
+  padding: 10px 0;
+  font-size: 16px;
+  outline: none;
+}
+
+.contact .modal form input:focus {
+  border-bottom-color: var(--primary-color);
+}
+
+.contact .modal form button {
+  align-self: flex-end;
+  background: transparent;
+  border: 1px solid var(--primary-color);
+  padding: 12px 30px;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.contact .modal form button:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+/* --- FOOTER --- */
+footer {
+  background: linear-gradient(207deg, #7e5aff 0%, #55b7ff 100%);
+  position: relative;
+  height: 550px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 50px;
+}
+
+footer .bg-footer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.1;
+  z-index: 1;
+}
+
+footer>div {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 770px;
+  /* Ширина як у модального вікна */
+  margin-bottom: 40px;
+  margin-top: 250px;
+  /* Відступ від модального вікна */
+}
+
+footer ul {
+  display: flex;
+  gap: 20px;
+}
+
+footer ul button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+footer ul button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+footer>p {
+  position: relative;
+  z-index: 2;
+  color: white;
+  font-size: 14px;
+}
